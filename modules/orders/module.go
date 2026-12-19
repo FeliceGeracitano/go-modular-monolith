@@ -3,9 +3,9 @@ package orders
 import (
 	"net/http"
 
-	"github.com/FeliceGeracitano/go-modular-monolith/pkg/clock"
 	"github.com/FeliceGeracitano/go-modular-monolith/modules/customers/customersapi"
 	core "github.com/FeliceGeracitano/go-modular-monolith/modules/orders/internal"
+	"github.com/FeliceGeracitano/go-modular-monolith/pkg/clock"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/eventbus"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/module"
 )

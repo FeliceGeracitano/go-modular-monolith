@@ -15,8 +15,8 @@ import (
 
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/clock"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/event"
-	"github.com/FeliceGeracitano/go-modular-monolith/pkg/id"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/eventbus"
+	"github.com/FeliceGeracitano/go-modular-monolith/pkg/id"
 )
 
 type Message struct {

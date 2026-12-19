@@ -95,13 +95,7 @@ type cartResponse struct {
 func toCartResponse(c Cart) cartResponse {
 	items := make([]itemResponse, 0, len(c.Items))
 	for _, it := range c.Items {
-		items = append(items, itemResponse{
-			SKU:       it.SKU,
-			Name:      it.Name,
-			Quantity:  it.Quantity,
-			UnitPrice: it.UnitPrice,
-			Currency:  it.Currency,
-		})
+		items = append(items, itemResponse(it))
 	}
 	return cartResponse{
 		CustomerID:  c.CustomerID,

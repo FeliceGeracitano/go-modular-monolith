@@ -34,6 +34,6 @@ func New(deps Deps) *Module {
 	return &Module{svc: svc, handler: core.NewHTTPHandler(svc)}
 }
 
-func (m *Module) Name() string                            { return "notifications" }
-func (m *Module) RegisterRoutes(mux *http.ServeMux)       { m.handler.Register(mux) }
+func (m *Module) Name() string                              { return "notifications" }
+func (m *Module) RegisterRoutes(mux *http.ServeMux)         { m.handler.Register(mux) }
 func (m *Module) RegisterSubscribers(s eventbus.Subscriber) { core.RegisterSubscribers(s, m.svc) }
