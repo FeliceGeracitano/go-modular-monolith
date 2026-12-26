@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 	"runtime/debug"
+	"slices"
 	"time"
 
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/apperr"
@@ -18,8 +19,8 @@ type Middleware func(http.Handler) http.Handler
 
 // Chain applies middlewares to h. The first middleware is the outermost.
 func Chain(h http.Handler, middlewares ...Middleware) http.Handler {
-	for i := len(middlewares) - 1; i >= 0; i-- {
-		h = middlewares[i](h)
+	for _, middleware := range slices.Backward(middlewares) {
+		h = middleware(h)
 	}
 	return h
 }

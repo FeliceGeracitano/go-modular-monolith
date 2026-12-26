@@ -16,6 +16,7 @@ linters:
     - gocritic
     - gosec
     - misspell
+    - modernize
     - nilerr
     - noctx            # outbound requests carry a context
     - revive

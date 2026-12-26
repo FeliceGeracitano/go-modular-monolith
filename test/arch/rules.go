@@ -2,21 +2,21 @@ package arch
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 )
 
-var allowedThirdParty = []string{
-	"github.com/google/uuid",
-}
+// allowedThirdParty lists third-party import prefixes permitted inside module
+// contracts (<name>api). Empty by default: contracts should rely on the
+// standard library and pkg/.
+var allowedThirdParty []string
 
 var forbiddenNames = []string{"common", "util", "utils", "helper", "helpers", "shared", "misc", "base", "lib"}
 
 func checkName(path string) string {
-	for _, element := range strings.Split(path, "/") {
-		for _, forbidden := range forbiddenNames {
-			if element == forbidden {
-				return fmt.Sprintf("%q is a junk-drawer name: name the package after the single thing it provides", element)
-			}
+	for element := range strings.SplitSeq(path, "/") {
+		if slices.Contains(forbiddenNames, element) {
+			return fmt.Sprintf("%q is a junk-drawer name: name the package after the single thing it provides", element)
 		}
 	}
 	return ""

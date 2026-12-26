@@ -2,7 +2,7 @@ package httpx_test
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"net/http"
@@ -59,6 +59,8 @@ func TestDecodeRejectsBadBodies(t *testing.T) {
 	}{
 		{"valid", `{"name":"Ada"}`, false},
 		{"unknown field", `{"name":"Ada","admin":true}`, true},
+		{"wrong case", `{"Name":"Ada"}`, true},
+		{"duplicate key", `{"name":"Ada","name":"Eve"}`, true},
 		{"trailing data", `{"name":"Ada"}{"name":"Eve"}`, true},
 		{"not json", `name=Ada`, true},
 	}

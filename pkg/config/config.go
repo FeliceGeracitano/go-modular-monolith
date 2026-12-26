@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
+	"slices"
 	"time"
 
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/buildinfo"
@@ -139,10 +140,8 @@ func (l *loader) level(key string, def slog.Level) slog.Level {
 
 func (l *loader) oneOf(key, def string, allowed ...string) string {
 	v := l.str(key, def)
-	for _, a := range allowed {
-		if v == a {
-			return v
-		}
+	if slices.Contains(allowed, v) {
+		return v
 	}
 	l.fail(key, fmt.Errorf("%q is not one of %v", v, allowed))
 	return def

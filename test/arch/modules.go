@@ -2,7 +2,7 @@ package arch
 
 import (
 	"bufio"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"go/ast"
@@ -121,9 +121,7 @@ func loadManifest(path string) (Manifest, error) {
 	if err != nil {
 		return manifest, fmt.Errorf("every module needs a %s: %w", manifestFile, err)
 	}
-	dec := json.NewDecoder(strings.NewReader(string(raw)))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(&manifest); err != nil {
+	if err := json.Unmarshal(raw, &manifest, json.RejectUnknownMembers(true)); err != nil {
 		return manifest, fmt.Errorf("%s: %w", manifestFile, err)
 	}
 	return manifest, nil

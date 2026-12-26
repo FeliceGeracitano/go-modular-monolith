@@ -98,10 +98,11 @@ func TestModules(t *testing.T) {
 func TestCheckModules(t *testing.T) {
 	module := func(name string, uses, imports []string) Module {
 		return Module{
-			Name:     name,
-			Manifest: Manifest{Description: "does things", Uses: uses},
-			Imports:  imports,
-			Owners:   []string{"@someone"},
+			Name:        name,
+			Description: "does things",
+			Uses:        uses,
+			Imports:     imports,
+			Owners:      []string{"@someone"},
 		}
 	}
 	tests := []struct {
@@ -128,7 +129,7 @@ func TestCheckModules(t *testing.T) {
 			module("orders", []string{"customers"}, []string{"customers"}),
 			module("customers", []string{"orders"}, []string{"orders"}),
 		}, "customers -> orders -> customers"},
-		{"no owner", []Module{{Name: "orders", Manifest: Manifest{Description: "does things"}}}, "no owner"},
+		{"no owner", []Module{{Name: "orders", Description: "does things"}}, "no owner"},
 		{"no description", []Module{{Name: "orders", Owners: []string{"@someone"}}}, "needs a description"},
 	}
 	for _, tt := range tests {
@@ -181,10 +182,15 @@ func TestRules(t *testing.T) {
 	if checkName("pkg/httpx") != "" {
 		t.Error("purposeful package names must be accepted")
 	}
+	if !isStdlib("uuid") {
+		t.Error("stdlib uuid must be classified as stdlib")
+	}
 	if checkThirdParty(classify("modules/orders/ordersapi"), "go.opentelemetry.io/otel") == "" {
 		t.Error("contracts must not import third-party packages")
 	}
-	if checkThirdParty(classify("modules/orders/ordersapi"), "github.com/google/uuid") != "" {
+	allowedThirdParty = append(allowedThirdParty, "example.com/allowed")
+	t.Cleanup(func() { allowedThirdParty = allowedThirdParty[:len(allowedThirdParty)-1] })
+	if checkThirdParty(classify("modules/orders/ordersapi"), "example.com/allowed/v2") != "" {
 		t.Error("allow-listed packages must be importable from contracts")
 	}
 }
