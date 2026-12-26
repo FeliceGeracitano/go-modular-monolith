@@ -49,15 +49,7 @@ func (h *HTTPHandler) list(w http.ResponseWriter, r *http.Request) {
 	}
 	items := make([]notificationResponse, 0, len(res.Items))
 	for _, n := range res.Items {
-		items = append(items, notificationResponse{
-			ID:         n.ID,
-			EventID:    n.EventID,
-			CustomerID: n.CustomerID,
-			Recipient:  n.Recipient,
-			Subject:    n.Subject,
-			Body:       n.Body,
-			CreatedAt:  n.CreatedAt,
-		})
+		items = append(items, notificationResponse(n))
 	}
 	httpx.JSON(w, http.StatusOK, listNotificationsResponse{
 		Items:  items,

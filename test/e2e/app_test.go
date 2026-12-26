@@ -91,18 +91,6 @@ func (c *logCapture) Handle(_ context.Context, r slog.Record) error {
 func (c *logCapture) WithAttrs([]slog.Attr) slog.Handler { return c }
 func (c *logCapture) WithGroup(string) slog.Handler      { return c }
 
-func (c *logCapture) count(msg, key, value string) int {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	n := 0
-	for _, e := range c.entries {
-		if e.Message == msg && (key == "" || e.Attrs[key] == value) {
-			n++
-		}
-	}
-	return n
-}
-
 func TestProbesAreServed(t *testing.T) {
 	app := newTestApp(t)
 

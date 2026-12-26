@@ -85,7 +85,7 @@ func (h *HTTPHandler) place(w http.ResponseWriter, r *http.Request) {
 	}
 	cmd := PlaceOrder{CustomerID: req.CustomerID, Currency: req.Currency}
 	for _, l := range req.Lines {
-		cmd.Lines = append(cmd.Lines, PlaceOrderLine{SKU: l.SKU, Quantity: l.Quantity, UnitPrice: l.UnitPrice})
+		cmd.Lines = append(cmd.Lines, PlaceOrderLine(l))
 	}
 	order, err := h.svc.Place(r.Context(), cmd)
 	if err != nil {

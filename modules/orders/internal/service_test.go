@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
+	core "github.com/FeliceGeracitano/go-modular-monolith/modules/orders/internal"
+	"github.com/FeliceGeracitano/go-modular-monolith/modules/orders/ordersapi"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/clock"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/event"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/id"
-	core "github.com/FeliceGeracitano/go-modular-monolith/modules/orders/internal"
-	"github.com/FeliceGeracitano/go-modular-monolith/modules/orders/ordersapi"
 )
 
 type fakeRepo struct {

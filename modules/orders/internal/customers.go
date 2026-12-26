@@ -3,8 +3,8 @@ package core
 import (
 	"context"
 
-	"github.com/FeliceGeracitano/go-modular-monolith/pkg/apperr"
 	"github.com/FeliceGeracitano/go-modular-monolith/modules/customers/customersapi"
+	"github.com/FeliceGeracitano/go-modular-monolith/pkg/apperr"
 )
 
 type CustomersACL struct {

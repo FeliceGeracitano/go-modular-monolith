@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FeliceGeracitano/go-modular-monolith/pkg/clock"
 	core "github.com/FeliceGeracitano/go-modular-monolith/modules/notifications/internal"
+	"github.com/FeliceGeracitano/go-modular-monolith/pkg/clock"
 )
 
 type fakeRepo struct{ byEvent map[string]core.Notification }

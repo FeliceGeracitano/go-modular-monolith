@@ -4,9 +4,9 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/FeliceGeracitano/go-modular-monolith/pkg/clock"
 	"github.com/FeliceGeracitano/go-modular-monolith/modules/customers/customersapi"
 	core "github.com/FeliceGeracitano/go-modular-monolith/modules/customers/internal"
+	"github.com/FeliceGeracitano/go-modular-monolith/pkg/clock"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/eventbus"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/module"
 )

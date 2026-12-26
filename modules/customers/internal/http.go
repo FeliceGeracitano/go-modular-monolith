@@ -49,7 +49,7 @@ type listCustomersResponse struct {
 }
 
 func toCustomerResponse(c Customer) customerResponse {
-	return customerResponse{ID: c.ID, Name: c.Name, Email: c.Email, CreatedAt: c.CreatedAt}
+	return customerResponse(c)
 }
 
 func (h *HTTPHandler) register(w http.ResponseWriter, r *http.Request) {
@@ -58,7 +58,7 @@ func (h *HTTPHandler) register(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, r, err)
 		return
 	}
-	customer, err := h.svc.Register(r.Context(), RegisterCustomer{Name: req.Name, Email: req.Email})
+	customer, err := h.svc.Register(r.Context(), RegisterCustomer(req))
 	if err != nil {
 		httpx.Error(w, r, err)
 		return
@@ -103,10 +103,7 @@ func (h *HTTPHandler) update(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, r, err)
 		return
 	}
-	customer, err := h.svc.Update(r.Context(), r.PathValue("id"), UpdateCustomer{
-		Name:  req.Name,
-		Email: req.Email,
-	})
+	customer, err := h.svc.Update(r.Context(), r.PathValue("id"), UpdateCustomer(req))
 	if err != nil {
 		httpx.Error(w, r, err)
 		return

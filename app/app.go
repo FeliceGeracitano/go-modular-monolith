@@ -14,8 +14,8 @@ import (
 	"golang.org/x/sync/errgroup"
 
 	"github.com/FeliceGeracitano/go-modular-monolith/docs"
-	"github.com/FeliceGeracitano/go-modular-monolith/pkg/clock"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/buildinfo"
+	"github.com/FeliceGeracitano/go-modular-monolith/pkg/clock"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/config"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/eventbus"
 	"github.com/FeliceGeracitano/go-modular-monolith/pkg/httpx"

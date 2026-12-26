@@ -55,14 +55,7 @@ type listProductsResponse struct {
 }
 
 func toProductResponse(p Product) productResponse {
-	return productResponse{
-		SKU:       p.SKU,
-		Name:      p.Name,
-		Price:     p.Price,
-		Currency:  p.Currency,
-		Stock:     p.Stock,
-		CreatedAt: p.CreatedAt,
-	}
+	return productResponse(p)
 }
 
 func (h *HTTPHandler) create(w http.ResponseWriter, r *http.Request) {
@@ -71,13 +64,7 @@ func (h *HTTPHandler) create(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, r, err)
 		return
 	}
-	p, err := h.svc.Create(r.Context(), CreateProduct{
-		SKU:      req.SKU,
-		Name:     req.Name,
-		Price:    req.Price,
-		Currency: req.Currency,
-		Stock:    req.Stock,
-	})
+	p, err := h.svc.Create(r.Context(), CreateProduct(req))
 	if err != nil {
 		httpx.Error(w, r, err)
 		return
@@ -123,11 +110,7 @@ func (h *HTTPHandler) update(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, r, err)
 		return
 	}
-	p, err := h.svc.Update(r.Context(), r.PathValue("sku"), UpdateProduct{
-		Name:  req.Name,
-		Price: req.Price,
-		Stock: req.Stock,
-	})
+	p, err := h.svc.Update(r.Context(), r.PathValue("sku"), UpdateProduct(req))
 	if err != nil {
 		httpx.Error(w, r, err)
 		return
