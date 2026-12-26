@@ -3,7 +3,8 @@ package eventbus
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"sync"
@@ -22,7 +23,7 @@ type Envelope struct {
 	ID         string
 	Name       string
 	OccurredAt time.Time
-	Payload    json.RawMessage
+	Payload    jsontext.Value
 }
 
 type Handler func(ctx context.Context, env Envelope) error

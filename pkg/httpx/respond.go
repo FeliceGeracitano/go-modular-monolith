@@ -5,9 +5,8 @@ package httpx
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
-	"io"
 	"log/slog"
 	"net/http"
 
@@ -26,19 +25,18 @@ var ErrMalformedBody = apperr.Invalid("http.malformed_body", "request body must 
 func JSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(v) // the client went away; nothing to do
+	_ = json.MarshalWrite(w, v) // the client went away; nothing to do
 }
 
 // Decode reads a JSON request body into dst. It rejects unknown fields,
-// trailing data and bodies larger than 1 MiB.
+// duplicate keys, trailing data and bodies larger than 1 MiB.
 func Decode(w http.ResponseWriter, r *http.Request, dst any) error {
-	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxBodyBytes))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(dst); err != nil {
+	if err := json.UnmarshalRead(
+		http.MaxBytesReader(w, r.Body, maxBodyBytes),
+		dst,
+		json.RejectUnknownMembers(true),
+	); err != nil {
 		return ErrMalformedBody.WithCause(err)
-	}
-	if _, err := dec.Token(); !errors.Is(err, io.EOF) {
-		return ErrMalformedBody
 	}
 	return nil
 }
@@ -89,7 +87,7 @@ func Error(w http.ResponseWriter, r *http.Request, err error) {
 
 	w.Header().Set("Content-Type", "application/problem+json; charset=utf-8")
 	w.WriteHeader(problem.Status)
-	_ = json.NewEncoder(w).Encode(problem)
+	_ = json.MarshalWrite(w, problem)
 }
 
 func statusFor(kind apperr.Kind) int {

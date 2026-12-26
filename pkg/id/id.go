@@ -5,14 +5,15 @@
 // and time-ordered (so they index well).
 package id
 
-import "github.com/google/uuid"
+import "uuid"
 
 // New returns a new time-ordered identifier.
 func New() string {
-	return uuid.Must(uuid.NewV7()).String()
+	return uuid.NewV7().String()
 }
 
 // Valid reports whether s is a well-formed identifier.
 func Valid(s string) bool {
-	return uuid.Validate(s) == nil
+	_, err := uuid.Parse(s)
+	return err == nil
 }

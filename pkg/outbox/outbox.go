@@ -4,7 +4,8 @@ package outbox
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"log/slog"
 	"sync"
@@ -22,7 +23,7 @@ import (
 type Message struct {
 	ID            string
 	Name          string
-	Payload       json.RawMessage
+	Payload       jsontext.Value
 	TraceHeaders  map[string]string
 	OccurredAt    time.Time
 	Attempts      int

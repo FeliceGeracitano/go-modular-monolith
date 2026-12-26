@@ -85,8 +85,8 @@ func (e *Error) Unwrap() error { return e.cause }
 // Is makes errors.Is(err, target) match on Code, so sentinel errors keep
 // matching after WithCause produced a copy.
 func (e *Error) Is(target error) bool {
-	var t *Error
-	if !errors.As(target, &t) {
+	t, ok := errors.AsType[*Error](target)
+	if !ok {
 		return false
 	}
 	return e.Kind == t.Kind && e.Code == t.Code
@@ -102,11 +102,7 @@ func (e *Error) WithCause(cause error) *Error {
 
 // As extracts the first *Error in err's chain.
 func As(err error) (*Error, bool) {
-	var e *Error
-	if errors.As(err, &e) {
-		return e, true
-	}
-	return nil, false
+	return errors.AsType[*Error](err)
 }
 
 // KindOf returns the Kind of err, or KindInternal when err is unclassified.
